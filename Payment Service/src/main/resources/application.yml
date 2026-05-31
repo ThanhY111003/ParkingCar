@@ -1,0 +1,22 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    # Tên viết hoa để đồng bộ với cấu hình lb://PAYMENT-SERVICE trên Gateway
+    name: PAYMENT-SERVICE
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true # Cấu hình bắt buộc để Gateway không bị nhầm địa chỉ (tránh lỗi 503)
+
+payos:
+  client-id: 961f6c99-7676-4468-9db0-f442fcd641d1
+  api-key: edad7ee8-3532-47fa-b875-212a36bbd1f8
+  checksum-key: 9ddce1520f11140c0479d7c5b6ab50a597de193021d4dbea01fa65788b7d60ea
+  # Bạn có thể giữ nguyên hoặc thay đổi URL chuyển hướng sau khi thanh toán xong
+  return-url: http://localhost:5173/wallet/deposit/result
+  cancel-url: http://localhost:5173/wallet/deposit/result

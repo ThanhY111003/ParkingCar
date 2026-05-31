@@ -1,0 +1,15 @@
+server:
+  port: 8761 # Port m?c ??nh ti�u chu?n c?a Eureka
+
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false # V� ?�y l� m�y ch?, n� kh�ng c?n t? ??ng k� ch�nh n�
+    fetch-registry: false # Kh�ng c?n t?i danh b? t? m�y ch? kh�c
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/

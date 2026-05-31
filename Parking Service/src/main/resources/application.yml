@@ -1,0 +1,31 @@
+server:
+  port: 8081 # Port riêng c?a service này
+
+spring:
+  application:
+    name: parking-service
+
+  # C?u hình k?t n?i PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/parking_db
+    username: root
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  # C?u hình JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update # T? ??ng t?o b?ng d?a trên code Entity
+    show-sql: true # In câu l?nh SQL ra console ?? d? debug
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# ??ng ký lên Eureka
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost

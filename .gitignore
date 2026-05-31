@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python / AI
+venv/
+__pycache__/
+*.pt
+
+# Node / React
+node_modules/
+dist/
+.env
+
+# Java / Spring Boot
+target/
+*.jar
+out/

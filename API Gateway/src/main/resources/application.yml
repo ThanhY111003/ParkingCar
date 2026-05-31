@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Cấu hình này giúp Gateway tự động tạo route dựa trên tên Service trong Eureka
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true # Cho phép gọi service bằng chữ thường
+
+      # Khai báo route thủ công
+      routes:
+        - id: parking-service
+          uri: lb://PARKING-SERVICE
+          predicates:
+            - Path=/api/v1/parking-lots/**
+        - id: booking-service
+          uri: lb://BOOKING-SERVICE
+          predicates:
+            - Path=/api/v1/bookings/**
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/v1/payments/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
